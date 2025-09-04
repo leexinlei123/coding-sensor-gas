@@ -1,0 +1,18 @@
+#define MQ2_PIN A0  // Sensor analog pin connected to A0
+
+void setup() {
+  Serial.begin(9600); // Start Serial Monitor at 9600 baud
+}
+
+void loop() {
+  int sensorValue = analogRead(MQ2_PIN);       // Read raw ADC value (0-1023)
+  float voltage = sensorValue * (5.0 / 1023.0); // Convert ADC to voltage (0-5V)
+
+  Serial.print("Raw Value: ");
+  Serial.print(sensorValue);
+  Serial.print(" | Voltage: ");
+  Serial.print(voltage);
+  Serial.println(" V");
+
+  delay(500); // Update every 0.5s
+}
